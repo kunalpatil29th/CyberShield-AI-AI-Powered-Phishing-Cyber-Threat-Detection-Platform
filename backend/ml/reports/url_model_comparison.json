@@ -1,0 +1,690 @@
+{
+  "task": "phishing_url_detection",
+  "split": {
+    "strategy": "Nested StratifiedGroupKFold(n_splits=5, group=hostname, random_state=42)",
+    "train_rows": 7453,
+    "validation_rows": 1697,
+    "test_rows": 2279,
+    "train_class_counts": {
+      "legitimate": 3696,
+      "phishing": 3757
+    },
+    "validation_class_counts": {
+      "legitimate": 878,
+      "phishing": 819
+    },
+    "test_class_counts": {
+      "legitimate": 1141,
+      "phishing": 1138
+    },
+    "train_unique_hosts": 5303,
+    "validation_unique_hosts": 1301,
+    "test_unique_hosts": 1637,
+    "pairwise_host_overlap": 0
+  },
+  "class_imbalance": {
+    "legitimate_count": 3696,
+    "phishing_count": 3757,
+    "minority_majority_ratio": 0.983764,
+    "is_imbalanced": false,
+    "scale_pos_weight_used": 1.0
+  },
+  "selection_criterion": "Highest validation F1-score (tie-breaker: validation ROC-AUC)",
+  "selected_model": "XGBClassifier",
+  "models": {
+    "RandomForestClassifier": {
+      "params": {
+        "n_estimators": 150,
+        "min_samples_split": 10,
+        "min_samples_leaf": 1,
+        "max_features": "log2",
+        "max_depth": null,
+        "class_weight": null
+      },
+      "validation": {
+        "accuracy": 0.857985,
+        "precision": 0.868622,
+        "recall": 0.831502,
+        "f1_score": 0.849657,
+        "roc_auc": 0.930999,
+        "confusion_matrix": {
+          "labels": [
+            "legitimate (0)",
+            "phishing (1)"
+          ],
+          "matrix": [
+            [
+              775,
+              103
+            ],
+            [
+              138,
+              681
+            ]
+          ],
+          "tn": 775,
+          "fp": 103,
+          "fn": 138,
+          "tp": 681
+        },
+        "classification_report": {
+          "legitimate": {
+            "precision": 0.8488499452354874,
+            "recall": 0.8826879271070615,
+            "f1-score": 0.8654383026242323,
+            "support": 878.0
+          },
+          "phishing": {
+            "precision": 0.8686224489795918,
+            "recall": 0.8315018315018315,
+            "f1-score": 0.8496568933250156,
+            "support": 819.0
+          },
+          "accuracy": 0.8579846788450206,
+          "macro avg": {
+            "precision": 0.8587361971075396,
+            "recall": 0.8570948793044465,
+            "f1-score": 0.8575475979746239,
+            "support": 1697.0
+          },
+          "weighted avg": {
+            "precision": 0.858392479452589,
+            "recall": 0.8579846788450206,
+            "f1-score": 0.8578219359677453,
+            "support": 1697.0
+          }
+        },
+        "feature_importances": [
+          {
+            "feature": "url_entropy",
+            "importance": 0.100411
+          },
+          {
+            "feature": "domain_entropy",
+            "importance": 0.099019
+          },
+          {
+            "feature": "suspicious_keyword_count",
+            "importance": 0.087601
+          },
+          {
+            "feature": "digit_ratio",
+            "importance": 0.079227
+          },
+          {
+            "feature": "digit_count",
+            "importance": 0.075258
+          },
+          {
+            "feature": "url_length",
+            "importance": 0.071083
+          },
+          {
+            "feature": "subdomain_count",
+            "importance": 0.070447
+          },
+          {
+            "feature": "domain_length",
+            "importance": 0.069543
+          },
+          {
+            "feature": "path_length",
+            "importance": 0.067912
+          },
+          {
+            "feature": "hyphen_count",
+            "importance": 0.063822
+          },
+          {
+            "feature": "slash_count",
+            "importance": 0.062076
+          },
+          {
+            "feature": "dot_count",
+            "importance": 0.05158
+          },
+          {
+            "feature": "domain_hyphen_count",
+            "importance": 0.019538
+          },
+          {
+            "feature": "query_length",
+            "importance": 0.019515
+          },
+          {
+            "feature": "suspicious_char_count",
+            "importance": 0.018281
+          },
+          {
+            "feature": "query_param_count",
+            "importance": 0.01633
+          },
+          {
+            "feature": "is_https",
+            "importance": 0.014919
+          },
+          {
+            "feature": "percent_encoding_count",
+            "importance": 0.006047
+          },
+          {
+            "feature": "at_symbol_count",
+            "importance": 0.00289
+          },
+          {
+            "feature": "is_shortener",
+            "importance": 0.001912
+          },
+          {
+            "feature": "has_port",
+            "importance": 0.000924
+          },
+          {
+            "feature": "has_ip_address",
+            "importance": 0.000753
+          },
+          {
+            "feature": "https_token_in_domain_or_path",
+            "importance": 0.000404
+          },
+          {
+            "feature": "double_slash_in_path",
+            "importance": 0.000361
+          },
+          {
+            "feature": "has_punycode",
+            "importance": 0.00015
+          }
+        ]
+      },
+      "test": {
+        "accuracy": 0.84423,
+        "precision": 0.84862,
+        "recall": 0.837434,
+        "f1_score": 0.84299,
+        "roc_auc": 0.92262,
+        "confusion_matrix": {
+          "labels": [
+            "legitimate (0)",
+            "phishing (1)"
+          ],
+          "matrix": [
+            [
+              971,
+              170
+            ],
+            [
+              185,
+              953
+            ]
+          ],
+          "tn": 971,
+          "fp": 170,
+          "fn": 185,
+          "tp": 953
+        },
+        "classification_report": {
+          "legitimate": {
+            "precision": 0.8399653979238755,
+            "recall": 0.8510078878177038,
+            "f1-score": 0.8454505877231171,
+            "support": 1141.0
+          },
+          "phishing": {
+            "precision": 0.8486197684772929,
+            "recall": 0.8374340949033392,
+            "f1-score": 0.8429898275099513,
+            "support": 1138.0
+          },
+          "accuracy": 0.8442299254058798,
+          "macro avg": {
+            "precision": 0.8442925832005842,
+            "recall": 0.8442209913605214,
+            "f1-score": 0.8442202076165342,
+            "support": 2279.0
+          },
+          "weighted avg": {
+            "precision": 0.8442868870374293,
+            "recall": 0.8442299254058798,
+            "f1-score": 0.8442218272480918,
+            "support": 2279.0
+          }
+        },
+        "feature_importances": [
+          {
+            "feature": "url_entropy",
+            "importance": 0.100411
+          },
+          {
+            "feature": "domain_entropy",
+            "importance": 0.099019
+          },
+          {
+            "feature": "suspicious_keyword_count",
+            "importance": 0.087601
+          },
+          {
+            "feature": "digit_ratio",
+            "importance": 0.079227
+          },
+          {
+            "feature": "digit_count",
+            "importance": 0.075258
+          },
+          {
+            "feature": "url_length",
+            "importance": 0.071083
+          },
+          {
+            "feature": "subdomain_count",
+            "importance": 0.070447
+          },
+          {
+            "feature": "domain_length",
+            "importance": 0.069543
+          },
+          {
+            "feature": "path_length",
+            "importance": 0.067912
+          },
+          {
+            "feature": "hyphen_count",
+            "importance": 0.063822
+          },
+          {
+            "feature": "slash_count",
+            "importance": 0.062076
+          },
+          {
+            "feature": "dot_count",
+            "importance": 0.05158
+          },
+          {
+            "feature": "domain_hyphen_count",
+            "importance": 0.019538
+          },
+          {
+            "feature": "query_length",
+            "importance": 0.019515
+          },
+          {
+            "feature": "suspicious_char_count",
+            "importance": 0.018281
+          },
+          {
+            "feature": "query_param_count",
+            "importance": 0.01633
+          },
+          {
+            "feature": "is_https",
+            "importance": 0.014919
+          },
+          {
+            "feature": "percent_encoding_count",
+            "importance": 0.006047
+          },
+          {
+            "feature": "at_symbol_count",
+            "importance": 0.00289
+          },
+          {
+            "feature": "is_shortener",
+            "importance": 0.001912
+          },
+          {
+            "feature": "has_port",
+            "importance": 0.000924
+          },
+          {
+            "feature": "has_ip_address",
+            "importance": 0.000753
+          },
+          {
+            "feature": "https_token_in_domain_or_path",
+            "importance": 0.000404
+          },
+          {
+            "feature": "double_slash_in_path",
+            "importance": 0.000361
+          },
+          {
+            "feature": "has_punycode",
+            "importance": 0.00015
+          }
+        ]
+      }
+    },
+    "XGBClassifier": {
+      "best_cv_f1_score": 0.85245,
+      "params": {
+        "subsample": 1.0,
+        "reg_lambda": 1.0,
+        "n_estimators": 150,
+        "min_child_weight": 3,
+        "max_depth": 8,
+        "learning_rate": 0.1,
+        "colsample_bytree": 0.85
+      },
+      "validation": {
+        "accuracy": 0.863877,
+        "precision": 0.883812,
+        "recall": 0.826618,
+        "f1_score": 0.854259,
+        "roc_auc": 0.928991,
+        "confusion_matrix": {
+          "labels": [
+            "legitimate (0)",
+            "phishing (1)"
+          ],
+          "matrix": [
+            [
+              789,
+              89
+            ],
+            [
+              142,
+              677
+            ]
+          ],
+          "tn": 789,
+          "fp": 89,
+          "fn": 142,
+          "tp": 677
+        },
+        "classification_report": {
+          "legitimate": {
+            "precision": 0.8474758324382384,
+            "recall": 0.8986332574031891,
+            "f1-score": 0.8723051409618574,
+            "support": 878.0
+          },
+          "phishing": {
+            "precision": 0.8838120104438643,
+            "recall": 0.8266178266178266,
+            "f1-score": 0.8542586750788643,
+            "support": 819.0
+          },
+          "accuracy": 0.863877430760165,
+          "macro avg": {
+            "precision": 0.8656439214410514,
+            "recall": 0.8626255420105078,
+            "f1-score": 0.8632819080203609,
+            "support": 1697.0
+          },
+          "weighted avg": {
+            "precision": 0.8650122671975828,
+            "recall": 0.863877430760165,
+            "f1-score": 0.863595620892222,
+            "support": 1697.0
+          }
+        },
+        "feature_importances": [
+          {
+            "feature": "suspicious_keyword_count",
+            "importance": 0.334545
+          },
+          {
+            "feature": "subdomain_count",
+            "importance": 0.074696
+          },
+          {
+            "feature": "digit_count",
+            "importance": 0.074258
+          },
+          {
+            "feature": "hyphen_count",
+            "importance": 0.05148
+          },
+          {
+            "feature": "digit_ratio",
+            "importance": 0.049822
+          },
+          {
+            "feature": "at_symbol_count",
+            "importance": 0.045038
+          },
+          {
+            "feature": "domain_hyphen_count",
+            "importance": 0.041182
+          },
+          {
+            "feature": "is_shortener",
+            "importance": 0.037849
+          },
+          {
+            "feature": "query_param_count",
+            "importance": 0.031671
+          },
+          {
+            "feature": "slash_count",
+            "importance": 0.031456
+          },
+          {
+            "feature": "has_ip_address",
+            "importance": 0.030628
+          },
+          {
+            "feature": "dot_count",
+            "importance": 0.027991
+          },
+          {
+            "feature": "query_length",
+            "importance": 0.024929
+          },
+          {
+            "feature": "suspicious_char_count",
+            "importance": 0.024503
+          },
+          {
+            "feature": "percent_encoding_count",
+            "importance": 0.021158
+          },
+          {
+            "feature": "path_length",
+            "importance": 0.020519
+          },
+          {
+            "feature": "domain_length",
+            "importance": 0.01762
+          },
+          {
+            "feature": "domain_entropy",
+            "importance": 0.017115
+          },
+          {
+            "feature": "is_https",
+            "importance": 0.015434
+          },
+          {
+            "feature": "url_length",
+            "importance": 0.014383
+          },
+          {
+            "feature": "url_entropy",
+            "importance": 0.013726
+          },
+          {
+            "feature": "double_slash_in_path",
+            "importance": 0.0
+          },
+          {
+            "feature": "has_punycode",
+            "importance": 0.0
+          },
+          {
+            "feature": "has_port",
+            "importance": 0.0
+          },
+          {
+            "feature": "https_token_in_domain_or_path",
+            "importance": 0.0
+          }
+        ]
+      },
+      "test": {
+        "accuracy": 0.842475,
+        "precision": 0.856359,
+        "recall": 0.822496,
+        "f1_score": 0.839086,
+        "roc_auc": 0.922661,
+        "confusion_matrix": {
+          "labels": [
+            "legitimate (0)",
+            "phishing (1)"
+          ],
+          "matrix": [
+            [
+              984,
+              157
+            ],
+            [
+              202,
+              936
+            ]
+          ],
+          "tn": 984,
+          "fp": 157,
+          "fn": 202,
+          "tp": 936
+        },
+        "classification_report": {
+          "legitimate": {
+            "precision": 0.8296795952782462,
+            "recall": 0.8624014022787029,
+            "f1-score": 0.8457241082939407,
+            "support": 1141.0
+          },
+          "phishing": {
+            "precision": 0.8563586459286368,
+            "recall": 0.8224956063268892,
+            "f1-score": 0.8390856118332586,
+            "support": 1138.0
+          },
+          "accuracy": 0.8424747696358051,
+          "macro avg": {
+            "precision": 0.8430191206034414,
+            "recall": 0.842448504302796,
+            "f1-score": 0.8424048600635996,
+            "support": 2279.0
+          },
+          "weighted avg": {
+            "precision": 0.8430015608948082,
+            "recall": 0.8424747696358051,
+            "f1-score": 0.8424092294118626,
+            "support": 2279.0
+          }
+        },
+        "feature_importances": [
+          {
+            "feature": "suspicious_keyword_count",
+            "importance": 0.334545
+          },
+          {
+            "feature": "subdomain_count",
+            "importance": 0.074696
+          },
+          {
+            "feature": "digit_count",
+            "importance": 0.074258
+          },
+          {
+            "feature": "hyphen_count",
+            "importance": 0.05148
+          },
+          {
+            "feature": "digit_ratio",
+            "importance": 0.049822
+          },
+          {
+            "feature": "at_symbol_count",
+            "importance": 0.045038
+          },
+          {
+            "feature": "domain_hyphen_count",
+            "importance": 0.041182
+          },
+          {
+            "feature": "is_shortener",
+            "importance": 0.037849
+          },
+          {
+            "feature": "query_param_count",
+            "importance": 0.031671
+          },
+          {
+            "feature": "slash_count",
+            "importance": 0.031456
+          },
+          {
+            "feature": "has_ip_address",
+            "importance": 0.030628
+          },
+          {
+            "feature": "dot_count",
+            "importance": 0.027991
+          },
+          {
+            "feature": "query_length",
+            "importance": 0.024929
+          },
+          {
+            "feature": "suspicious_char_count",
+            "importance": 0.024503
+          },
+          {
+            "feature": "percent_encoding_count",
+            "importance": 0.021158
+          },
+          {
+            "feature": "path_length",
+            "importance": 0.020519
+          },
+          {
+            "feature": "domain_length",
+            "importance": 0.01762
+          },
+          {
+            "feature": "domain_entropy",
+            "importance": 0.017115
+          },
+          {
+            "feature": "is_https",
+            "importance": 0.015434
+          },
+          {
+            "feature": "url_length",
+            "importance": 0.014383
+          },
+          {
+            "feature": "url_entropy",
+            "importance": 0.013726
+          },
+          {
+            "feature": "double_slash_in_path",
+            "importance": 0.0
+          },
+          {
+            "feature": "has_punycode",
+            "importance": 0.0
+          },
+          {
+            "feature": "has_port",
+            "importance": 0.0
+          },
+          {
+            "feature": "https_token_in_domain_or_path",
+            "importance": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "artifacts": {
+    "xgb_model_path": "C:\\Users\\kunal\\Desktop\\CyberShield AI \u2013 AI-Powered Phishing & Cyber Threat Detection Platform\\backend\\ml\\artifacts\\url_xgboost.joblib",
+    "selected_model_path": "C:\\Users\\kunal\\Desktop\\CyberShield AI \u2013 AI-Powered Phishing & Cyber Threat Detection Platform\\backend\\ml\\artifacts\\url_selected_model.joblib",
+    "selected_model_size_bytes": 205405,
+    "selected_config_path": "C:\\Users\\kunal\\Desktop\\CyberShield AI \u2013 AI-Powered Phishing & Cyber Threat Detection Platform\\backend\\ml\\artifacts\\url_selected_model_config.json"
+  },
+  "random_seed": 42,
+  "evaluated_at_utc": "2026-12-25T04:24:38.972696+00:00"
+}

@@ -1,0 +1,700 @@
+{
+  "model_name": "XGBClassifier",
+  "task": "phishing_url_detection",
+  "test_set_size": 2279,
+  "preprocessing_parity_verified": true,
+  "core_test_metrics": {
+    "accuracy": 0.842475,
+    "precision": 0.856359,
+    "recall": 0.822496,
+    "specificity": 0.862401,
+    "f1_score": 0.839086,
+    "roc_auc": 0.922661,
+    "average_precision_pr_auc": 0.931386,
+    "false_positive_rate": 0.137599,
+    "false_negative_rate": 0.177504,
+    "confusion_matrix": {
+      "tn": 984,
+      "fp": 157,
+      "fn": 202,
+      "tp": 936
+    }
+  },
+  "threshold_analysis": [
+    {
+      "threshold": 0.4,
+      "accuracy": 0.845108,
+      "precision": 0.827356,
+      "recall": 0.871705,
+      "f1_score": 0.848952,
+      "false_positive_rate": 0.18142,
+      "false_negative_rate": 0.128295,
+      "tn": 934,
+      "fp": 207,
+      "fn": 146,
+      "tp": 992
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.842475,
+      "precision": 0.856359,
+      "recall": 0.822496,
+      "f1_score": 0.839086,
+      "false_positive_rate": 0.137599,
+      "false_negative_rate": 0.177504,
+      "tn": 984,
+      "fp": 157,
+      "fn": 202,
+      "tp": 936
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.82624,
+      "precision": 0.900648,
+      "recall": 0.732865,
+      "f1_score": 0.80814,
+      "false_positive_rate": 0.080631,
+      "false_negative_rate": 0.267135,
+      "tn": 1049,
+      "fp": 92,
+      "fn": 304,
+      "tp": 834
+    }
+  ],
+  "calibration": {
+    "brier_score": 0.111117,
+    "log_loss": 0.35607,
+    "expected_calibration_error": 0.031021,
+    "max_calibration_error": 0.137027,
+    "curve_mean_predicted": [
+      0.034724,
+      0.146204,
+      0.245012,
+      0.347282,
+      0.452652,
+      0.548887,
+      0.654217,
+      0.74655,
+      0.853053,
+      0.978016
+    ],
+    "curve_fraction_positive": [
+      0.063574,
+      0.138528,
+      0.22449,
+      0.366667,
+      0.528302,
+      0.606742,
+      0.615385,
+      0.609524,
+      0.791045,
+      0.966521
+    ],
+    "bins": [
+      {
+        "bin_range": "[0.0, 0.1)",
+        "count": 582,
+        "mean_predicted_probability": 0.034724,
+        "observed_phishing_fraction": 0.063574,
+        "abs_calibration_gap": 0.02885
+      },
+      {
+        "bin_range": "[0.1, 0.2)",
+        "count": 231,
+        "mean_predicted_probability": 0.146204,
+        "observed_phishing_fraction": 0.138528,
+        "abs_calibration_gap": 0.007676
+      },
+      {
+        "bin_range": "[0.2, 0.3)",
+        "count": 147,
+        "mean_predicted_probability": 0.245012,
+        "observed_phishing_fraction": 0.22449,
+        "abs_calibration_gap": 0.020522
+      },
+      {
+        "bin_range": "[0.3, 0.4)",
+        "count": 120,
+        "mean_predicted_probability": 0.347282,
+        "observed_phishing_fraction": 0.366667,
+        "abs_calibration_gap": 0.019385
+      },
+      {
+        "bin_range": "[0.4, 0.5)",
+        "count": 106,
+        "mean_predicted_probability": 0.452652,
+        "observed_phishing_fraction": 0.528302,
+        "abs_calibration_gap": 0.07565
+      },
+      {
+        "bin_range": "[0.5, 0.6)",
+        "count": 89,
+        "mean_predicted_probability": 0.548887,
+        "observed_phishing_fraction": 0.606742,
+        "abs_calibration_gap": 0.057854
+      },
+      {
+        "bin_range": "[0.6, 0.7)",
+        "count": 78,
+        "mean_predicted_probability": 0.654217,
+        "observed_phishing_fraction": 0.615385,
+        "abs_calibration_gap": 0.038833
+      },
+      {
+        "bin_range": "[0.7, 0.8)",
+        "count": 105,
+        "mean_predicted_probability": 0.74655,
+        "observed_phishing_fraction": 0.609524,
+        "abs_calibration_gap": 0.137027
+      },
+      {
+        "bin_range": "[0.8, 0.9)",
+        "count": 134,
+        "mean_predicted_probability": 0.853053,
+        "observed_phishing_fraction": 0.791045,
+        "abs_calibration_gap": 0.062008
+      },
+      {
+        "bin_range": "[0.9, 1.0]",
+        "count": 687,
+        "mean_predicted_probability": 0.978016,
+        "observed_phishing_fraction": 0.966521,
+        "abs_calibration_gap": 0.011495
+      }
+    ]
+  },
+  "curves": {
+    "roc_points_sampled": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.03691
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.08084
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.12039
+      },
+      {
+        "fpr": 0.00088,
+        "tpr": 0.15729
+      },
+      {
+        "fpr": 0.00175,
+        "tpr": 0.20299
+      },
+      {
+        "fpr": 0.00263,
+        "tpr": 0.4297
+      },
+      {
+        "fpr": 0.00876,
+        "tpr": 0.50176
+      },
+      {
+        "fpr": 0.01402,
+        "tpr": 0.558
+      },
+      {
+        "fpr": 0.02016,
+        "tpr": 0.59139
+      },
+      {
+        "fpr": 0.02454,
+        "tpr": 0.63445
+      },
+      {
+        "fpr": 0.03067,
+        "tpr": 0.65026
+      },
+      {
+        "fpr": 0.03593,
+        "tpr": 0.66432
+      },
+      {
+        "fpr": 0.04294,
+        "tpr": 0.67399
+      },
+      {
+        "fpr": 0.05171,
+        "tpr": 0.68805
+      },
+      {
+        "fpr": 0.06223,
+        "tpr": 0.70123
+      },
+      {
+        "fpr": 0.06924,
+        "tpr": 0.71265
+      },
+      {
+        "fpr": 0.07625,
+        "tpr": 0.72847
+      },
+      {
+        "fpr": 0.08238,
+        "tpr": 0.73374
+      },
+      {
+        "fpr": 0.08852,
+        "tpr": 0.74692
+      },
+      {
+        "fpr": 0.09641,
+        "tpr": 0.76626
+      },
+      {
+        "fpr": 0.1078,
+        "tpr": 0.7812
+      },
+      {
+        "fpr": 0.11569,
+        "tpr": 0.7935
+      },
+      {
+        "fpr": 0.12358,
+        "tpr": 0.80404
+      },
+      {
+        "fpr": 0.13146,
+        "tpr": 0.81634
+      },
+      {
+        "fpr": 0.13935,
+        "tpr": 0.82513
+      },
+      {
+        "fpr": 0.15074,
+        "tpr": 0.83128
+      },
+      {
+        "fpr": 0.15951,
+        "tpr": 0.83831
+      },
+      {
+        "fpr": 0.16827,
+        "tpr": 0.85764
+      },
+      {
+        "fpr": 0.17704,
+        "tpr": 0.86555
+      },
+      {
+        "fpr": 0.1858,
+        "tpr": 0.8761
+      },
+      {
+        "fpr": 0.19895,
+        "tpr": 0.88752
+      },
+      {
+        "fpr": 0.22261,
+        "tpr": 0.89279
+      },
+      {
+        "fpr": 0.23663,
+        "tpr": 0.89982
+      },
+      {
+        "fpr": 0.24715,
+        "tpr": 0.90598
+      },
+      {
+        "fpr": 0.2638,
+        "tpr": 0.91476
+      },
+      {
+        "fpr": 0.28659,
+        "tpr": 0.92091
+      },
+      {
+        "fpr": 0.30149,
+        "tpr": 0.92707
+      },
+      {
+        "fpr": 0.32252,
+        "tpr": 0.93322
+      },
+      {
+        "fpr": 0.34443,
+        "tpr": 0.93937
+      },
+      {
+        "fpr": 0.36897,
+        "tpr": 0.94464
+      },
+      {
+        "fpr": 0.41893,
+        "tpr": 0.94815
+      },
+      {
+        "fpr": 0.43909,
+        "tpr": 0.95518
+      },
+      {
+        "fpr": 0.46012,
+        "tpr": 0.9587
+      },
+      {
+        "fpr": 0.4794,
+        "tpr": 0.96485
+      },
+      {
+        "fpr": 0.53024,
+        "tpr": 0.96837
+      },
+      {
+        "fpr": 0.57055,
+        "tpr": 0.97276
+      },
+      {
+        "fpr": 0.59597,
+        "tpr": 0.97715
+      },
+      {
+        "fpr": 0.65031,
+        "tpr": 0.9833
+      },
+      {
+        "fpr": 0.69939,
+        "tpr": 0.98594
+      },
+      {
+        "fpr": 0.74408,
+        "tpr": 0.98946
+      },
+      {
+        "fpr": 0.81069,
+        "tpr": 0.99297
+      },
+      {
+        "fpr": 0.84049,
+        "tpr": 0.99473
+      },
+      {
+        "fpr": 0.9851,
+        "tpr": 0.99912
+      }
+    ],
+    "roc_point_count_raw": 586,
+    "pr_points_sampled": [
+      {
+        "recall": 1.0,
+        "precision": 0.49934
+      },
+      {
+        "recall": 0.99912,
+        "precision": 0.5085
+      },
+      {
+        "recall": 0.99824,
+        "precision": 0.51801
+      },
+      {
+        "recall": 0.99736,
+        "precision": 0.52791
+      },
+      {
+        "recall": 0.99561,
+        "precision": 0.53773
+      },
+      {
+        "recall": 0.99297,
+        "precision": 0.54828
+      },
+      {
+        "recall": 0.99033,
+        "precision": 0.55903
+      },
+      {
+        "recall": 0.98946,
+        "precision": 0.57128
+      },
+      {
+        "recall": 0.98594,
+        "precision": 0.58377
+      },
+      {
+        "recall": 0.9833,
+        "precision": 0.59616
+      },
+      {
+        "recall": 0.98155,
+        "precision": 0.61005
+      },
+      {
+        "recall": 0.97627,
+        "precision": 0.62171
+      },
+      {
+        "recall": 0.97188,
+        "precision": 0.63527
+      },
+      {
+        "recall": 0.96749,
+        "precision": 0.64841
+      },
+      {
+        "recall": 0.96661,
+        "precision": 0.66505
+      },
+      {
+        "recall": 0.95694,
+        "precision": 0.67682
+      },
+      {
+        "recall": 0.94991,
+        "precision": 0.69073
+      },
+      {
+        "recall": 0.94552,
+        "precision": 0.70696
+      },
+      {
+        "recall": 0.94112,
+        "precision": 0.72512
+      },
+      {
+        "recall": 0.93409,
+        "precision": 0.7418
+      },
+      {
+        "recall": 0.92531,
+        "precision": 0.75755
+      },
+      {
+        "recall": 0.91476,
+        "precision": 0.77283
+      },
+      {
+        "recall": 0.90334,
+        "precision": 0.78895
+      },
+      {
+        "recall": 0.89104,
+        "precision": 0.8054
+      },
+      {
+        "recall": 0.87873,
+        "precision": 0.82237
+      },
+      {
+        "recall": 0.86028,
+        "precision": 0.83461
+      },
+      {
+        "recall": 0.83568,
+        "precision": 0.84159
+      },
+      {
+        "recall": 0.81898,
+        "precision": 0.8582
+      },
+      {
+        "recall": 0.79613,
+        "precision": 0.87199
+      },
+      {
+        "recall": 0.77241,
+        "precision": 0.88253
+      },
+      {
+        "recall": 0.74868,
+        "precision": 0.89402
+      },
+      {
+        "recall": 0.72583,
+        "precision": 0.90869
+      },
+      {
+        "recall": 0.69772,
+        "precision": 0.91898
+      },
+      {
+        "recall": 0.67487,
+        "precision": 0.93888
+      },
+      {
+        "recall": 0.65026,
+        "precision": 0.95484
+      },
+      {
+        "recall": 0.62039,
+        "precision": 0.96448
+      },
+      {
+        "recall": 0.5826,
+        "precision": 0.96647
+      },
+      {
+        "recall": 0.55097,
+        "precision": 0.97664
+      },
+      {
+        "recall": 0.51318,
+        "precision": 0.97822
+      },
+      {
+        "recall": 0.47979,
+        "precision": 0.98556
+      },
+      {
+        "recall": 0.44376,
+        "precision": 0.98826
+      },
+      {
+        "recall": 0.40861,
+        "precision": 0.99359
+      },
+      {
+        "recall": 0.36907,
+        "precision": 0.99291
+      },
+      {
+        "recall": 0.3304,
+        "precision": 0.99208
+      },
+      {
+        "recall": 0.29262,
+        "precision": 0.99107
+      },
+      {
+        "recall": 0.25571,
+        "precision": 0.99317
+      },
+      {
+        "recall": 0.21617,
+        "precision": 0.99194
+      },
+      {
+        "recall": 0.17663,
+        "precision": 0.99505
+      },
+      {
+        "recall": 0.1362,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.0826,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.03251,
+        "precision": 1.0
+      }
+    ],
+    "pr_point_count_raw": 2175
+  },
+  "figures": {
+    "roc_curve_png": "C:\\Users\\kunal\\Desktop\\CyberShield AI \u2013 AI-Powered Phishing & Cyber Threat Detection Platform\\backend\\ml\\reports\\figures\\url_roc_curve.png",
+    "pr_curve_png": "C:\\Users\\kunal\\Desktop\\CyberShield AI \u2013 AI-Powered Phishing & Cyber Threat Detection Platform\\backend\\ml\\reports\\figures\\url_pr_curve.png",
+    "calibration_curve_png": "C:\\Users\\kunal\\Desktop\\CyberShield AI \u2013 AI-Powered Phishing & Cyber Threat Detection Platform\\backend\\ml\\reports\\figures\\url_calibration_curve.png"
+  },
+  "unseen_example_probes": [
+    {
+      "category": "benign_docs",
+      "url": "https://docs.python.org/3/library/urllib.parse.html",
+      "phishing_probability": 0.69642,
+      "binary_prediction": 1,
+      "risk_band": "suspicious"
+    },
+    {
+      "category": "benign_repo",
+      "url": "https://github.com/fastapi/fastapi",
+      "phishing_probability": 0.298095,
+      "binary_prediction": 0,
+      "risk_band": "legitimate"
+    },
+    {
+      "category": "benign_edu",
+      "url": "https://ocw.mit.edu/courses/mathematics/",
+      "phishing_probability": 0.791928,
+      "binary_prediction": 1,
+      "risk_band": "phishing"
+    },
+    {
+      "category": "phish_lure_keywords",
+      "url": "http://secure-login-verify-paypal.account-update.example.net/auth?session=9812",
+      "phishing_probability": 0.994731,
+      "binary_prediction": 1,
+      "risk_band": "phishing"
+    },
+    {
+      "category": "phish_ip_host",
+      "url": "http://192.0.2.45:8080/webmail/login/verify.php?user=admin",
+      "phishing_probability": 0.998569,
+      "binary_prediction": 1,
+      "risk_band": "phishing"
+    },
+    {
+      "category": "shortener_link",
+      "url": "https://bit.ly/3xYzAbc",
+      "phishing_probability": 0.981279,
+      "binary_prediction": 1,
+      "risk_band": "phishing"
+    }
+  ],
+  "malformed_url_probes": [
+    {
+      "input_repr": "''",
+      "strict_rejected": true,
+      "error_message": "URL cannot be empty.",
+      "non_strict_fallback_prob": 0.057246
+    },
+    {
+      "input_repr": "'   '",
+      "strict_rejected": true,
+      "error_message": "URL cannot be empty.",
+      "non_strict_fallback_prob": 0.057246
+    },
+    {
+      "input_repr": "None",
+      "strict_rejected": true,
+      "error_message": "URL must be a string.",
+      "non_strict_fallback_prob": 0.057246
+    },
+    {
+      "input_repr": "'javascript:alert(1)'",
+      "strict_rejected": true,
+      "error_message": "Only http:// and https:// URLs are supported.",
+      "non_strict_fallback_prob": 0.057246
+    },
+    {
+      "input_repr": "'data:text/html,<script>alert(1)</script>'",
+      "strict_rejected": true,
+      "error_message": "Only http:// and https:// URLs are supported.",
+      "non_strict_fallback_prob": 0.057246
+    },
+    {
+      "input_repr": "'http://'",
+      "strict_rejected": true,
+      "error_message": "URL must include a valid hostname.",
+      "non_strict_fallback_prob": 0.057246
+    },
+    {
+      "input_repr": "'https://example.com:badport/login'",
+      "strict_rejected": true,
+      "error_message": "URL specifies an invalid port number.",
+      "non_strict_fallback_prob": 0.057246
+    },
+    {
+      "input_repr": "'https://bad..domain.com/'",
+      "strict_rejected": true,
+      "error_message": "Hostname contains invalid dot placement.",
+      "non_strict_fallback_prob": 0.057246
+    },
+    {
+      "input_repr": "'https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "strict_rejected": true,
+      "error_message": "URL exceeds maximum length of 2048 characters.",
+      "non_strict_fallback_prob": 0.057246
+    }
+  ],
+  "evaluated_at_utc": "2026-12-25T04:42:36.051450+00:00"
+}

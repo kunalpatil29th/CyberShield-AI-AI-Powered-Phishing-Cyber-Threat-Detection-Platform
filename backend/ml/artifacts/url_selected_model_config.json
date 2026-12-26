@@ -1,0 +1,39 @@
+{
+  "selected_model_name": "XGBClassifier",
+  "selection_criterion": "validation_f1_score (tie-breaker: validation_roc_auc)",
+  "task": "phishing_url_detection",
+  "feature_names": [
+    "url_length",
+    "domain_length",
+    "path_length",
+    "query_length",
+    "dot_count",
+    "hyphen_count",
+    "domain_hyphen_count",
+    "digit_count",
+    "digit_ratio",
+    "is_https",
+    "has_ip_address",
+    "subdomain_count",
+    "suspicious_char_count",
+    "is_shortener",
+    "at_symbol_count",
+    "percent_encoding_count",
+    "slash_count",
+    "query_param_count",
+    "double_slash_in_path",
+    "has_punycode",
+    "has_port",
+    "https_token_in_domain_or_path",
+    "suspicious_keyword_count",
+    "url_entropy",
+    "domain_entropy"
+  ],
+  "feature_count": 25,
+  "target_mapping": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "random_seed": 42,
+  "artifact_file": "url_selected_model.joblib"
+}

@@ -1,0 +1,29 @@
+{
+  "task": "phishing_email_detection",
+  "selected_model_name": "LogisticRegression",
+  "selection_criterion": "validation_f1_score (tie-breaker: validation_roc_auc)",
+  "tfidf_feature_count": 3000,
+  "structural_feature_names": [
+    "char_count",
+    "word_count",
+    "uppercase_ratio",
+    "digit_count",
+    "exclamation_count",
+    "question_count",
+    "currency_symbol_count",
+    "embedded_url_count",
+    "has_ip_url",
+    "urgency_keyword_count",
+    "credential_keyword_count",
+    "financial_keyword_count"
+  ],
+  "total_feature_count": 3012,
+  "target_mapping": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "random_seed": 42,
+  "vectorizer_file": "email_tfidf_vectorizer.joblib",
+  "scaler_file": "email_structural_scaler.joblib",
+  "model_file": "email_selected_model.joblib"
+}

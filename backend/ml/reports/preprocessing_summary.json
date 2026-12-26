@@ -1,0 +1,62 @@
+{
+  "primary_url_dataset": {
+    "output_file": "ml\\data\\processed\\phishing_urls_cleaned.csv",
+    "dataset_name": "Web Page Phishing Detection (Hannousse & Yahiouche, 2021)",
+    "source_reference": "DOI: 10.17632/c2gw7fy2j4.3 | Mirror: pirocheto/phishing-url",
+    "license": "CC BY 4.0",
+    "raw_rows": 11430,
+    "raw_columns": 89,
+    "missing_values_total": 0,
+    "missing_target_or_id_dropped": 0,
+    "exact_duplicates_removed": 0,
+    "url_duplicates_removed": 1,
+    "conflicting_url_labels_removed": 0,
+    "zero_variance_columns_dropped": [
+      "nb_or",
+      "ratio_nullHyperlinks",
+      "ratio_intRedirection",
+      "ratio_intErrors",
+      "submit_email",
+      "sfh"
+    ],
+    "sentinel_negative_counts": {
+      "domain_age": 1837,
+      "domain_registration_length": 46
+    },
+    "cleaned_rows": 11429,
+    "cleaned_columns": 86,
+    "class_distribution_before": {
+      "legitimate": 5715,
+      "phishing": 5715
+    },
+    "class_distribution_after": {
+      "legitimate": 5715,
+      "phishing": 5714
+    }
+  },
+  "secondary_uci_327_dataset": {
+    "output_file": "ml\\data\\processed\\uci_phishing_websites_cleaned.csv",
+    "dataset_name": "UCI Phishing Websites Dataset (ID 327)",
+    "source_reference": "https://archive.ics.uci.edu/dataset/327/phishing+websites (DOI: 10.24432/C51W2X)",
+    "license": "CC BY 4.0",
+    "raw_rows": 11055,
+    "raw_columns": 31,
+    "missing_values_total": 0,
+    "missing_target_or_id_dropped": 0,
+    "exact_duplicates_removed": 5206,
+    "url_duplicates_removed": 0,
+    "conflicting_url_labels_removed": 0,
+    "zero_variance_columns_dropped": [],
+    "sentinel_negative_counts": {},
+    "cleaned_rows": 5849,
+    "cleaned_columns": 32,
+    "class_distribution_before": {
+      "1": 6157,
+      "-1": 4898
+    },
+    "class_distribution_after": {
+      "phishing": 3019,
+      "legitimate": 2830
+    }
+  }
+}
